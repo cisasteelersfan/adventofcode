@@ -1,9 +1,11 @@
 package main
 
 import (
+	"cmp"
 	"flag"
 	"fmt"
 	"os"
+	"slices"
 
 	"adventofcode-2026/shared"
 )
@@ -23,7 +25,7 @@ func convert(s rune) int {
 	case 'v':
 		return 5
 	default:
-		return -1
+		return 6
 	}
 }
 
@@ -47,7 +49,18 @@ func part1(prog string) int {
 }
 
 func part2(line string) int {
-	return 0
+	runes := []rune(line)
+	// basically, sort in reverse
+	slices.SortFunc(runes, func(a, b rune) int {
+		if convert(a) == 0 {
+			a = 0
+		}
+		if convert(b) == 0 {
+			b = 0
+		}
+		return cmp.Compare(convert(b), convert(a))
+	})
+	return part1(string(runes))
 }
 
 func main() {
