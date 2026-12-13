@@ -60,7 +60,36 @@ func part1(lines []string) int {
 }
 
 func part2(lines []string) int {
-	return 0
+	concat := ""
+	for _, line := range lines {
+		concat = concat + line
+	}
+	return minPeriod(concat)
+}
+
+func minPeriod(s string) int {
+	// smallest L such that s[i] == key[i%L]
+	n := len(s)
+	for L := 1; L <= n; L++ {
+		ok := true
+		slot := make([]rune, L)
+		for i, r := range []rune(s) {
+			if r == '?' {
+				continue
+			}
+			j := i % L
+			if slot[j] == 0 {
+				slot[j] = r
+			} else if slot[j] != r {
+				ok = false
+				break
+			}
+		}
+		if ok {
+			return L
+		}
+	}
+	return n
 }
 
 func main() {
